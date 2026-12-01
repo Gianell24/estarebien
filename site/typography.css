@@ -1,0 +1,74 @@
+/* TT Bluescreens: supplied medium face for titles, regular face for reading. */
+body{font-size:20px;line-height:1.5;font-synthesis:none}
+button,input,textarea,select{font-family:var(--font-body)}
+h1,h2,h3,h4,h5,h6,.tour-brand,.drawer nav button strong,.episode-caption strong,.player-heading{font-family:var(--font-heading);font-weight:500;font-style:normal;letter-spacing:.01em;line-height:1.08}
+h1 em,h2 em,h3 em,.tour-brand em{font:inherit;color:var(--accent)}
+.welcome h1{font-family:var(--font-heading);font-weight:500;font-size:clamp(100px,11.5vw,176px);line-height:.98;letter-spacing:.01em;margin:20px 0}
+.tour-top .tour-brand{font-size:44px;line-height:1.1}
+.welcome-copy{font-size:25px;line-height:1.35}
+.welcome-hint{font-size:18px;line-height:1.4;max-width:43ch}
+.eyebrow,.welcome .eyebrow,.modal-top .eyebrow{font-size:14px;letter-spacing:.13em;font-weight:400;line-height:1.4}
+.welcome .enter-button{font-size:22px;font-weight:400}
+.enter-button small{font-size:16px;line-height:1.35}
+.contact-link,.tour-top .contact-link,.menu-button{font-size:19px}
+.door-handle{font-size:17px}
+.story-content h2,.story-text-only .story-content h2{font-size:clamp(52px,5.5vw,76px);letter-spacing:.01em;line-height:1.05}
+.story-content .excerpt{font-size:24px;line-height:1.45}
+.story-content details{font-size:21px;line-height:1.5}
+.story-content summary{font-size:18px}
+.story-status,.story-content .story-object,.story-object button{font-size:17px;line-height:1.4}
+.solid-button,.film-actions button,.small-button,.media-player .small-button{font-size:20px;font-weight:400;line-height:1.3}
+.pending-note,.contact-note,.player-notice,.player-loading,.reader-loading{font-size:18px;line-height:1.5}
+.media-player .external-player,.reader-panel .external-player,.episode-youtube{font-size:18px}
+.drawer h2{font-size:64px;line-height:1.02}
+.drawer-tour,.drawer-contact{font-size:20px}
+.drawer nav button>span{font-size:17px;width:82px;flex-shrink:0}
+.drawer nav button strong{font-size:32px;line-height:1.15}
+.drawer-footer{font-size:16px}.future-socials small{font-size:14px}
+.episode-section h3{font-size:40px}.episode-caption strong{font-size:32px}
+.episode-caption small{font-size:15px;letter-spacing:.09em}.episode-caption>span{font-size:16px}
+.player-heading{font-size:32px}
+.hotspot-label{font-size:20px;line-height:1.15;max-width:220px}
+.hotspot-label small,.hotspot-label em{font-family:var(--font-body);font-size:15px;line-height:1.35;font-style:normal}
+.tour-audio .sound-toggle,.volume-control{font-size:16px}.volume-control output{min-width:33px}
+.route-next span,.route-progress p{font-size:15px}.route-dots button{font-size:18px}
+.tour-bottom .small-button{font-size:17px}.house-footer p{font-size:16px;line-height:1.3}
+.phone-preview figcaption{font-size:16px}
+.contact-copy h2{font-size:64px;letter-spacing:.01em;line-height:1.05}
+.contact-copy>p:not(.eyebrow){font-size:23px;line-height:1.4}
+.contact-email,.contact-email small,.contact-layout label{font-size:19px}
+.contact-layout input:not([type=hidden]),.contact-layout textarea{font-family:var(--font-body);font-size:22px;line-height:1.4}
+.form-status{font-size:18px}.help-dialog h2{font-size:56px}.help-dialog li{font-size:21px;line-height:1.45}
+.help-dialog strong{font-family:var(--font-heading);font-weight:500}
+/* Keep universal navigation symbols recognizable even if a trial face lacks them. */
+.icon-button,.route-arrow,.touch-controls button,.round-arrow,.episode-play{font-family:"Segoe UI Symbol","Segoe UI",sans-serif}
+.route-next span{font-family:var(--font-body)}
+@media(max-width:760px){
+ .tour-top .tour-brand{font-size:35px}.tour-top .contact-link{font-size:17px}
+ .welcome h1{font-size:clamp(82px,21vw,130px);margin:16px 0;line-height:.98}
+ .welcome-copy{font-size:23px;line-height:1.3}.welcome .eyebrow{font-size:13px}
+ .welcome-hint{font-size:16px;line-height:1.3;max-width:36ch}.welcome .enter-button{font-size:21px;gap:12px}.enter-button small{font-size:16px}
+ .story-content h2,.story-text-only .story-content h2{font-size:58px}
+ .story-content .excerpt{font-size:23px}.story-content details{font-size:21px}
+ .modal-top .eyebrow{font-size:12px;letter-spacing:.08em}.modal-top .contact-link{font-size:17px}
+ .drawer h2{font-size:56px}.drawer nav button strong{font-size:30px}
+ .drawer nav button>span{font-size:16px;width:77px}.drawer-footer{font-size:16px}
+ .hotspot-label,.hotspot .hotspot-label,.hotspot.is-flipped .hotspot-label{font-size:19px;max-width:180px}
+ .hotspot-label small,.hotspot-label em{font-size:14px}
+ .tour-audio .sound-toggle,.volume-control{font-size:15px}.tour-bottom>#help-toggle{font-size:16px}
+ .route-dots button{font-size:18px}.route-progress p{font-size:13px}
+ .house-footer p{font-size:13px}.contact-copy h2{font-size:54px}
+ .contact-email small{font-size:18px}.help-dialog li{font-size:21px}
+}
+@media(max-width:360px){
+ .tour-top .tour-brand{font-size:32px}.welcome-copy{font-size:21px}
+ .welcome .enter-button{font-size:19px}.welcome-hint{font-size:15px}
+ .house-footer p{font-size:12px}.volume-control input{width:40px}
+ .drawer nav button{gap:12px}.drawer nav button>span{width:72px}.drawer nav button strong{font-size:28px}
+}
+@media(max-height:550px) and (min-width:600px){
+ .welcome{top:46%}.welcome h1{font-size:78px;margin:8px 0}
+ .welcome-copy{font-size:20px;line-height:1.2}.welcome .eyebrow{font-size:12px}
+ .welcome .enter-button{font-size:19px;min-height:54px;margin-top:14px}.enter-button small{font-size:14px}
+ .tour-top .tour-brand{font-size:32px}.house-footer p{font-size:12px}
+}
