@@ -1,5 +1,0 @@
-# Revalidate named files after an update instead of mixing old and current versions.
-/*
-  Cache-Control: public, max-age=0, must-revalidate
-  X-Content-Type-Options: nosniff
-  Referrer-Policy: strict-origin-when-cross-origin
