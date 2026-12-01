@@ -72,3 +72,11 @@ h1 em,h2 em,h3 em,.tour-brand em{font:inherit;color:var(--accent)}
  .welcome .enter-button{font-size:19px;min-height:54px;margin-top:14px}.enter-button small{font-size:14px}
  .tour-top .tour-brand{font-size:32px}.house-footer p{font-size:12px}
 }
+
+/* On phones, the control on the door is the single entrance action. */
+@media(max-width:760px){
+ .welcome .enter-button{display:none}
+ .welcome-hint{margin-top:auto}
+ .door-handle{display:flex;gap:8px;padding:10px 14px;border-radius:32px;transform:translate(-70%,-50%)}
+ .door-handle span{display:block}
+}

@@ -1,14 +1,14 @@
 import * as THREE from './vendor/three.module.js';
-import {createDecor,batchStatic} from './decor.js?v=20261130-v11';
-import {createExploration} from './exploration.js?v=20261128-v10';
+import {createDecor,batchStatic} from './decor.js?v=20261201-v13';
+import {createExploration} from './exploration.js?v=20261201-v13';
 
 export async function createHouse(container,{onRoom,onProject,onError,onInteract,onSelectStory,onEntrance,onDoorProject,onStop,onMotion}){
   await Promise.allSettled([document.fonts.load('500 48px "TT Bluescreens Condensed"'),document.fonts.load('400 20px "TT Bluescreens"')]);
   const scene=new THREE.Scene();scene.background=new THREE.Color('#25291f');scene.fog=new THREE.FogExp2('#302c20',.015);
   const camera=new THREE.PerspectiveCamera(67,1,.05,70);camera.rotation.order='YXZ';
   const mobile=matchMedia('(pointer:coarse)').matches;
-  const renderer=new THREE.WebGLRenderer({antialias:!mobile,powerPreference:'high-performance'});
-  let pixelRatio=Math.min(devicePixelRatio,mobile?1.15:1.6);renderer.setPixelRatio(pixelRatio);renderer.shadowMap.enabled=true;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;container.append(renderer.domElement);
+  const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.shadowMap.enabled=true;renderer.shadowMap.autoUpdate=false;renderer.shadowMap.needsUpdate=true;renderer.shadowMap.type=THREE.PCFShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;container.append(renderer.domElement);
   let dirty=true,explorer;
   function request(){explorer?.invalidate();}
   const colliders=[],targets=[],mats=new Map();
@@ -49,14 +49,16 @@ export async function createHouse(container,{onRoom,onProject,onError,onInteract
   function lamp(x,y,z){cyl(.16,.2,.045,x,y+.025,z,mWood);cyl(.018,.018,.33,x,y+.2,z,'#9b8565');const shade=material('#efd5a0',{emissive:'#efb96a',emissiveIntensity:.55,side:THREE.DoubleSide});cyl(.13,.23,.28,x,y+.47,z,shade);const l=new THREE.PointLight('#ffcb81',8,3.6,2);l.position.set(x,y+.41,z);scene.add(l);return {x,y:y+.48,z};}
   function ceilingLight(x,z,intensity=22){cyl(.21,.23,.15,x,2.98,z,material('#f5dfae',{emissive:'#fbdba7',emissiveIntensity:.8}));const light=new THREE.PointLight('#ffdeb1',intensity,8,2);light.position.set(x,2.72,z);scene.add(light);}
   scene.add(new THREE.HemisphereLight('#eee2c7','#645b48',1.05));scene.add(new THREE.AmbientLight('#f2e4ca',.2));
-  const sun=new THREE.DirectionalLight('#ffe2b1',.55);sun.position.set(-3,5,5);sun.castShadow=true;sun.shadow.mapSize.set(mobile?512:1024,mobile?512:1024);Object.assign(sun.shadow.camera,{left:-7,right:7,top:7,bottom:-7,near:.1,far:18});sun.shadow.bias=-.0005;sun.shadow.normalBias=.03;scene.add(sun);sun.target.position.set(0,0,0);scene.add(sun.target);
+  const sun=new THREE.DirectionalLight('#ffe2b1',.55);sun.position.set(-3,5,5);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-7,right:7,top:7,bottom:-7,near:.1,far:18});sun.shadow.bias=-.0005;sun.shadow.normalBias=.03;scene.add(sun);sun.target.position.set(0,0,0);scene.add(sun.target);
   // Apartment shell and a doorway connecting the intimate room to the central passage.
   const floor=mesh(new THREE.PlaneGeometry(10,11),mFloor,V(0,0,.5));floor.rotation.x=-Math.PI/2;floor.castShadow=false;floor.userData.walkable=true;
   const bf=mesh(new THREE.PlaneGeometry(4.85,4.85),mParquet,V(-2.5,.009,-2.5));bf.rotation.x=-Math.PI/2;bf.castShadow=false;bf.userData.walkable=true;
   wall(.16,3.2,11,-5,1.6,.5);wall(.16,3.2,11,5,1.6,.5);wall(10,3.2,.16,0,1.6,-5);wall(1.75,3.2,.16,-4.125,1.6,6);wall(6.75,3.2,.16,1.625,1.6,6);wall(1.5,.4,.16,-2.5,3,6);wall(5,3.2,.12,-2.5,1.6,0);wall(3.8,3.2,.12,3.1,1.6,0);
   wall(.12,3.2,2.7,0,1.6,-3.65);wall(.12,3.2,.7,0,1.6,-.35);wall(.12,.65,1.6,0,2.875,-1.5);
   const ceiling=box(10,.08,11,0,3.23,.5,'#c9bda0');ceiling.castShadow=false;
-  for(const x of [-4.9,4.9])box(.05,.13,11,x,.065,.5,mWood);for(const z of [-4.9,5.9])box(10,.13,.05,0,.065,z,mWood);
+  for(const x of [-4.9,4.9])box(.05,.13,11,x,.065,.5,mWood);box(10,.13,.05,0,.065,-4.9,mWood);
+  // The skirting stops at the entrance instead of crossing the open threshold.
+  box(1.75,.13,.05,-4.125,.065,5.9,mWood);box(6.75,.13,.05,1.625,.065,5.9,mWood);
   box(.06,2.55,.08,.07,1.27,-2.32,mWood);box(.06,2.55,.08,.07,1.27,-.68,mWood);box(.06,.09,1.7,.07,2.53,-1.5,mWood);
   ceilingLight(-2.5,2.7);ceilingLight(2.6,2.9);ceilingLight(2.9,-2.6);ceilingLight(-2.6,-2.6,8);
   // Living room: curved cream sofa, contrasting cushions, bookshelf and television.

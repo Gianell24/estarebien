@@ -130,15 +130,18 @@ export function createDecor({THREE,scene,mesh,box,rounded,cyl,sphere,material,mW
     return g;
   }
   function entryDoor(){
-    const frame=new THREE.Group();frame.position.set(-2.5,0,6.01);scene.add(frame);
-    box(.12,2.85,.17,-.81,1.425,0,mWood,frame);box(.12,2.85,.17,.81,1.425,0,mWood,frame);box(1.74,.12,.17,0,2.85,0,mWood,frame);
+    const frame=new THREE.Group();frame.name='entrance-frame';frame.position.set(-2.5,0,6.01);scene.add(frame);
+    // Offset the jamb faces from the wall opening and join the lintel without
+    // overlapping front faces; coplanar surfaces shimmer as the camera passes.
+    box(.16,2.78,.20,-.81,1.39,0,mWood,frame);box(.16,2.78,.20,.81,1.39,0,mWood,frame);box(1.78,.16,.20,0,2.86,0,mWood,frame);
     box(1.55,.035,.32,0,.018,0,'#b7a98a',frame);
-    const hinge=new THREE.Group();hinge.name='entrance-door';hinge.userData.dynamic=true;hinge.position.set(-3.25,0,6);scene.add(hinge);
+    const hinge=new THREE.Group();hinge.name='entrance-door';hinge.userData.dynamic=true;hinge.position.set(-3.21,0,6);hinge.scale.x=1.42/1.5;scene.add(hinge);
     box(1.5,2.75,.085,.75,1.39,0,mWood,hinge);
     for(const yy of [.62,1.88]){
       box(1.23,.98,.014,.75,yy,.052,'#553b29',hinge);
       for(const xx of [.16,1.34])box(.032,1.04,.025,xx,yy,.068,'#b58d5a',hinge);
-      for(const y0 of [yy-.505,yy+.505])box(1.21,.032,.025,.75,y0,.068,'#b58d5a',hinge);
+      // Meet the side strips at their inner edges instead of overlaying them.
+      for(const y0 of [yy-.504,yy+.504])box(1.148,.032,.025,.75,y0,.068,'#b58d5a',hinge);
     }
     const brass=material('#bc9b59',{metalness:.75,roughness:.28});
     box(.065,.23,.018,1.28,1.26,.059,brass,hinge);const pivot=cyl(.025,.025,.10,1.28,1.31,.102,brass,hinge);pivot.rotation.x=Math.PI/2;box(.18,.035,.04,1.2,1.31,.155,brass,hinge);

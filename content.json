@@ -136,7 +136,7 @@
       "title": "Estaré bien",
       "kind": "Cortometraje",
       "status": "Disponible",
-      "ready": false,
+      "ready": true,
       "room": "cuarto",
       "object": "La lámpara",
       "number": "06",
@@ -147,7 +147,7 @@
       "excerpt": "Elisa sostiene una versión de sí misma que ya no puede más. Algo tiene que cambiar.",
       "synopsis": "Elisa, una joven diseñadora, acaba de ser ascendida a jefa de marketing y todo parece ir perfecto. Por eso responde ‘todo bien’ cada vez que alguien le pregunta cómo está, y llena sus días de trabajo, café y noches sin dormir para no sentir lo que pesa por dentro. Cuando su jefe le exige más de lo que está dispuesta a dar, Elisa se enfrenta por primera vez a un límite que no puede seguir ignorando. Con el mensaje de voz de su madre como única llamada que no puede seguir esquivando, tendrá que decidir si sigue sosteniendo una versión de sí misma que ya no puede más o si se permite dejar de estar bien.",
       "action": "Ver cortometraje",
-      "provisional": true,
+      "provisional": false,
       "imageWidth": 1200,
       "imageHeight": 1600
     }

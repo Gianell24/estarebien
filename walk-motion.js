@@ -27,9 +27,21 @@ export function createWalkMotion({start,path,target,yaw,pitch,speed=1.05}){
   let previous=yaw;
   // Unwrap once, not on every frame. Crossing +/- pi cannot reverse a turn.
   for(let s=0;s<arrival;s+=.12){const h=previous+angle(heading(s)-previous);gaze.push({s,yaw:h});previous=h;}
-  const arrivalYaw=previous+angle(heading(arrival)-previous);
+  let arrivalYaw=previous+angle(heading(arrival)-previous);
   gaze.push({s:arrival,yaw:arrivalYaw});
   const finalYaw=short?yaw+angle(finalHeading-yaw):arrivalYaw+angle(finalHeading-arrivalYaw);
+  // When the whole approach is inside the start-to-object viewing sector, small
+  // bends around furniture must not pull the gaze away and back again. Preserve
+  // genuine turns on routes that leave that sector (for example, a U-turn).
+  const turn=Math.sign(finalYaw-yaw),sector=Math.abs(finalYaw-yaw);
+  const directApproach=target&&!short&&sector>.08&&sector<=Math.PI&&gaze.every(p=>{
+    const offset=(p.yaw-yaw)*turn;return offset>=-.05&&offset<=sector+.05;
+  });
+  if(directApproach){
+    let reached=0;
+    for(const p of gaze){reached=Math.max(reached,Math.min(sector,(p.yaw-yaw)*turn));p.yaw=yaw+turn*reached;}
+    arrivalYaw=gaze.at(-1).yaw;
+  }
   const duration=Math.max(1.2,length*1.5/speed,short?Math.abs(finalYaw-yaw)*1.8:0);
   let elapsed=0,travelled=0,segment=1,currentYaw=yaw,currentPitch=pitch;
   function gazeAt(s){

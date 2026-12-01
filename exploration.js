@@ -1,6 +1,6 @@
 import * as THREE from './vendor/three.module.js';
 import {createNavigation} from './navigation.js?v=20261125-v6';
-import {createWalkMotion} from './walk-motion.js?v=20261128-v10';
+import {createWalkMotion} from './walk-motion.js?v=20261201-v13';
 
 // Free exploration, with optional walking assistance to each object. No mouse-hover
 // rotation, camera bob, teleporting between rooms or accumulated modal input.
@@ -38,7 +38,7 @@ export function createExploration({container,scene,camera,renderer,door,targets,
   function roomAt(p){return p.z<-.24?(p.x<-.12?'cuarto':'cocina'):(p.x>.3?'comedor':'sala');}
   function reportRoom(){const next=roomAt(camera.position);if(next!==room){room=next;onRoom?.(room);}}
   function selectStop(index){stopIndex=index;const s=stops[index];onStop?.({id:s.id,index,total:stops.length,room:s.room});}
-  function closedPose(){camera.clearViewOffset();camera.position.set(mobile?-2.5:-3.9,1.62,8.85);setLook(V(mobile?-2.5:-3.9,1.45,6));}
+  function closedPose(){const compact=mobile||container.clientWidth<=760;camera.clearViewOffset();camera.position.set(compact?-2.5:-3.9,1.62,8.85);setLook(V(compact?-2.5:-3.9,1.45,6));}
   function finishEntry(){phase='inside';door.rotation.y=-Math.PI*.52;room='sala';onRoom?.(room);selectStop(0);onEntrance?.(1);entryResolve?.();entryResolve=null;dirty=true;}
   function enter(){
     if(phase==='inside')return Promise.resolve();if(phase==='opening')return entryPromise;
@@ -71,7 +71,7 @@ export function createExploration({container,scene,camera,renderer,door,targets,
     if(walkTo(s.p,target,index)){selectStop(index);return true;}return false;
   }
   function step(direction){return goToStop((stopIndex+direction+stops.length)%stops.length);}
-  function resize(){const r=container.getBoundingClientRect();if(!r.width||!r.height)return;renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.fov=r.width<650?68:67;camera.updateProjectionMatrix();if(phase==='closed')closedPose();invalidate();}
+  function resize(){const r=container.getBoundingClientRect();if(!r.width||!r.height)return;renderer.setPixelRatio(Math.min(devicePixelRatio,2,Math.max(1,Math.sqrt(2600000/(r.width*r.height)))));renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.fov=r.width<650?68:67;camera.updateProjectionMatrix();if(phase==='closed')closedPose();invalidate();}
   function keyName(key){return ({ArrowUp:'forward',ArrowDown:'back',ArrowLeft:'left',ArrowRight:'right',w:'forward',s:'back',a:'strafeLeft',d:'strafeRight'})[key];}
   function control(name,down){
     if(paused||phase!=='inside')return;
